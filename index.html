@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TinyTales</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff8f0;--card:#fff;--ink:#2b2b3a;--muted:#6b6b7b;--line:#eadfce;--pri:#4a6cf7;--soft:#eef1ff;--size:1.5rem;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1f3b;--card:#262b52;--ink:#f1f1f8;--muted:#a9abc9;--line:#3a4075;--pri:#8fa5ff;--soft:#2f3563;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1f3b;--card:#262b52;--ink:#f1f1f8;--muted:#a9abc9;--line:#3a4075;--pri:#8fa5ff;--soft:#2f3563;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Comic Sans MS",sans-serif}
+nav{display:flex;align-items:center;gap:1rem;padding:.75rem 1rem;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav b{font-size:1.2rem;cursor:pointer}
+nav a{cursor:pointer;color:var(--muted)}nav a:hover{color:var(--pri)}
+.sp{flex:1}
+main{max-width:1000px;margin:0 auto;padding:1rem}
+button{font:inherit;cursor:pointer;border:1px solid var(--pri);background:transparent;color:var(--pri);border-radius:.5rem;padding:.4rem .8rem}
+button.on,button:hover{background:var(--pri);color:var(--bg)}
+.hero{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:2rem 1rem;margin:.5rem 0}
+.hero h1{margin:0 0 .5rem;color:var(--pri)}
+.filter{text-align:center;margin:1rem 0;display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;align-items:center}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+h2{border-bottom:2px solid var(--line);padding-bottom:.3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.8rem;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:120px;display:flex;align-items:center;justify-content:center;font-size:3rem;background:var(--soft)}
+.card div.b{padding:.8rem;flex:1}
+.card h3{margin:0 0 .3rem;font-size:1.05rem}
+.badge{font-size:.75rem;background:var(--soft);color:var(--pri);border-radius:1rem;padding:.1rem .5rem}
+.card p{color:var(--muted);font-size:.9rem}
+.card button{margin:0 .8rem .8rem;align-self:flex-start}
+.read{max-width:800px;margin:0 auto;text-align:center}
+.read h1{font-size:2.2rem;margin:.4rem 0}
+.body{font-size:var(--size);line-height:2;white-space:pre-wrap;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.5rem;margin:1rem 0}
+.bigpic{font-size:5rem}
+.nav3{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+select{font:inherit;padding:.35rem;border-radius:.5rem;border:1px solid var(--pri);background:var(--card);color:var(--ink)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem}
+</style>
+</head>
+<body>
+<nav>
+  <b data-go="home">👶 TinyTales</b>
+  <a data-go="poems">Poems</a>
+  <a data-go="stories">Stories</a>
+  <span class="sp"></span>
+  <button id="theme">🌙 Bedtime mode</button>
+</nav>
+<main id="app"></main>
+<footer>Made with love for little readers 💛</footer>
+
+<script>
+var AGES = ["0-1 years", "1-2 years", "2-3 years", "3-4 years", "4-5 years"];
+var DATA = [
+ {id:1,t:"Twinkle Little Star",c:"poem",a:"0-1 years",b:"Twinkle, twinkle, little star,\nHow I wonder what you are!\nUp above the world so high,\nLike a diamond in the sky."},
+ {id:2,t:"Rock-a-Bye Baby",c:"poem",a:"0-1 years",b:"Rock-a-bye, baby, on the treetop,\nWhen the wind blows, the cradle will rock.\nWhen the bough breaks, the cradle will fall,\nAnd down will come baby, cradle and all."},
+ {id:3,t:"Little Fish Goodnight",c:"poem",a:"0-1 years",b:"Little fish, little fish, swimming so deep,\nTime to close your eyes and go to sleep.\nBubbles go up, up, up so high,\nGoodnight, little fish, goodnight, goodbye."},
+ {id:4,t:"The Sleepy Bear",c:"story",a:"1-2 years",b:"Once upon a time, there was a fluffy bear named Barnaby.\n\nBarnaby loved to sleep under the big oak tree.\n\nOne evening the moon came out. Yawn, said Barnaby. The stars came out. Yawn, said Barnaby.\n\nHe curled up tight, closed his eyes, and went to sleep.\n\nGoodnight, Barnaby. Goodnight, little one."},
+ {id:5,t:"The Little Duck Who Said Quack",c:"story",a:"0-1 years",b:"Little Duck woke up in the morning.\n\nQuack! said Little Duck.\n\nShe saw a cow. Moo! said the cow.\nShe saw a cat. Meow! said the cat.\nShe saw a dog. Woof! said the dog.\n\nThen Little Duck saw her mama.\n\nQuack, quack! said Mama Duck, and gave her a big warm hug.\n\nThe end."},
+ {id:6,t:"The Moon’s Lullaby",c:"story",a:"1-2 years",b:"Every night, the moon rose over the little town.\n\nShe looked at the sleepy houses. She looked at the quiet trees.\n\nShh, shh, said the moon. It is time for bed.\n\nThe birds tucked in their wings. The flowers closed their petals. The little baby closed her eyes.\n\nAnd the moon smiled and sang softly until morning."},
+ {id:7,t:"Bunny’s Big Hop",c:"story",a:"2-3 years",b:"Bunny wanted to hop over the big puddle.\n\nHop! He jumped, but landed in the middle. Splash!\n\nBunny tried again. Hop! Splash!\n\nA frog said, Take a deep breath, Bunny.\n\nBunny took a deep breath. He wiggled his ears. Hop!\n\nHe flew over the puddle and landed on the other side.\n\nI did it! said Bunny. And everyone cheered."},
+ {id:8,t:"Choo-Choo Counts to Five",c:"story",a:"3-4 years",b:"Choo-Choo the little train rolled out of the station.\n\nOne big hill to climb. Chug, chug, chug!\n\nTwo cows waved from the field. Moo, moo!\n\nThree birds sat on the wire and sang.\n\nFour children waved from the bridge.\n\nFive stars shone as Choo-Choo rolled home.\n\nCan you count them all with me? One, two, three, four, five. Goodnight, Choo-Choo."},
+ {id:9,t:"Owl and the Missing Star",c:"story",a:"4-5 years",b:"Owl looked up at the sky one night and frowned. One little star was missing.\n\nWho could have taken it? Owl asked Fox. Fox had not. Owl asked Rabbit. Rabbit had not.\n\nThen Owl saw a tiny glow in the pond. The star had fallen in and was floating on the water, feeling shy.\n\nDon’t be shy, said Owl. The sky is not the same without you.\n\nOwl and Rabbit and Fox made a ripple, and the star floated up, up, up, back to its place.\n\nThank you, said the star. And everyone said goodnight."},
+ {id:10,t:"Toes, Toes, Toes",c:"poem",a:"0-1 years",b:"Wiggle, wiggle, little toes,\nOne, two, three, and off it goes!\nTickle, tickle, tummy too,\nPeekaboo, I see you!"},
+ {id:11,t:"Peekaboo Pip",c:"story",a:"0-1 years",b:"Pip the kitten hid behind her paws.\n\nWhere is Pip? Where is Pip?\n\nPeekaboo! There she is!\n\nPip hid behind a pillow.\n\nWhere is Pip? Where is Pip?\n\nPeekaboo! There she is!\n\nPip hid behind Mama. And Mama said, Peekaboo! I see you, Pip. I always see you."},
+ {id:12,t:"Splash in the Puddle",c:"poem",a:"1-2 years",b:"Rain, rain, falling down,\nPuddles all around the town.\nJump in boots, one, two, three,\nSplash, splash, splash with me!"},
+ {id:13,t:"Little Snail’s Slow Walk",c:"story",a:"1-2 years",b:"Little Snail woke up early.\n\nSlow, slow, slow went Little Snail.\n\nA ladybug zoomed by. Zoom!\nA bee buzzed by. Buzz!\nA butterfly floated by. Flap, flap!\n\nLittle Snail did not mind. He saw every flower. He smelled every leaf.\n\nAt sunset, he reached the big green hill.\n\nI made it, said Little Snail. Slow is just fine."},
+ {id:14,t:"My Teddy",c:"poem",a:"2-3 years",b:"My teddy has a button nose,\nTwo soft ears and furry toes.\nHe hears my songs and he hears my snore,\nI love my teddy more and more."},
+ {id:15,t:"Mimi and the Big Red Boots",c:"story",a:"2-3 years",b:"Mimi had big red boots.\n\nOn Monday, she splashed in a puddle. Splish!\nOn Tuesday, she stomped in the mud. Squelch!\nOn Wednesday, she walked in the snow. Crunch!\n\nOn Thursday, the sun came out. Mimi’s feet were hot.\n\nMimi took off her boots and wiggled her toes in the grass.\n\nBig red boots can rest now, said Mimi. And the boots took a nap by the door."},
+ {id:16,t:"Colors in the Sky",c:"poem",a:"3-4 years",b:"Red is the sunrise, pink is the dawn,\nBlue is the sky when the clouds have gone.\nYellow is the sun that shines on me,\nPurple is the sunset by the sea.\nGoodnight, colors, see you soon,\nHere comes the silver moon."},
+ {id:17,t:"Tilly the Turtle Shares",c:"story",a:"3-4 years",b:"Tilly the Turtle had one big strawberry.\n\nThe strawberry smelled sweet. Tilly was hungry.\n\nThen she saw Frog, who had no snack. Then she saw Mouse, who had no snack.\n\nTilly thought and thought. Then she cut the strawberry into three.\n\nOne for Tilly. One for Frog. One for Mouse.\n\nYum, said everyone. The strawberry tasted even sweeter when it was shared."},
+ {id:18,t:"The Garden Song",c:"poem",a:"4-5 years",b:"I planted a seed in the garden bed,\nI watered it well and I sang, then I said:\nGrow, little seed, grow tall and grow strong,\nAnd soon the whole garden will hum with my song."},
+ {id:19,t:"Max the Brave Little Firefly",c:"story",a:"4-5 years",b:"Max was a little firefly who was afraid of the dark.\n\nAll the other fireflies glowed bright. Max’s light was small and shy.\n\nOne night, a baby bird got lost in the dark forest.\n\nI can’t find my nest, cried the bird.\n\nMax took a deep breath. He glowed as bright as he could. It was small, but it was enough.\n\nFollow my light, said Max.\n\nStep by step, Max led the bird home.\n\nThank you, said the bird. You are brave, Max.\n\nAnd Max learned that even a small light can help in the dark."}
+];
+var EMOJI = {1:"⭐",2:"🌳",3:"🐟",4:"🐻",5:"🦆",6:"🌙",7:"🐰",8:"🚂",9:"🦉",10:"🦶",11:"🐱",12:"☔",13:"🐌",14:"🧸",15:"👢",16:"🌈",17:"🐢",18:"🌱",19:"✨"};
+var S = {view:"home", age:"", id:null, size:1.5};
+var app = document.getElementById("app");
+
+function list(cat){return DATA.filter(function(x){return x.c===cat && (!S.age || x.a===S.age);});}
+function card(x){
+  var snip = x.b.replace(/\n+/g," "); if(snip.length>90) snip = snip.slice(0,90)+"…";
+  return '<div class="card"><div class="pic">'+EMOJI[x.id]+'</div><div class="b"><h3>'+x.t+'</h3><span class="badge">'+x.a+'</span><p>'+snip+'</p></div><button data-read="'+x.id+'">Read '+(x.c==="poem"?"Poem":"Story")+'</button></div>';
+}
+function filter(){
+  var h='<div class="filter"><b>Age:</b> <button data-age="" class="'+(S.age===""?"on":"")+'">All</button>';
+  AGES.forEach(function(a){h+='<button data-age="'+a+'" class="'+(S.age===a?"on":"")+'">'+a+'</button>';});
+  return h+'</div>';
+}
+function grid(items){return items.length?'<div class="grid">'+items.map(card).join("")+'</div>':'<p style="color:var(--muted)">Nothing here yet for this age.</p>';}
+
+function speak(a){
+  if(!window.speechSynthesis){alert("Sorry, this browser can’t read aloud.");return;}
+  if(a==="stop"){speechSynthesis.cancel();return;}
+  if(a==="pause"){if(speechSynthesis.paused){speechSynthesis.resume();}else if(speechSynthesis.speaking){speechSynthesis.pause();}return;}
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(document.querySelector(".body").innerText);
+  u.rate=parseFloat(document.getElementById("rate").value)||0.85;u.pitch=1.1;
+  speechSynthesis.speak(u);
+}
+
+function render(){
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  var h="";
+  if(S.view==="home"){
+    h='<div class="hero"><h1>Welcome to TinyTales! 👶</h1><p>Gentle poems and short stories for your little ones.</p></div>'+filter()+
+      '<div class="cols"><div><h2 style="color:#2e9b5f">Recent Poems</h2>'+grid(list("poem"))+'<p><button data-go="poems">View all poems →</button></p></div>'+
+      '<div><h2 style="color:#1e8fb5">Recent Stories</h2>'+grid(list("story"))+'<p><button data-go="stories">View all stories →</button></p></div></div>';
+  } else if(S.view==="poems"||S.view==="stories"){
+    var cat = S.view==="poems"?"poem":"story";
+    h='<h1 style="text-align:center">'+(cat==="poem"?"Poems":"Stories")+'</h1>'+filter()+grid(list(cat))+'<p style="text-align:center"><button data-go="home">← Back to Home</button></p>';
+  } else {
+    var x = DATA.filter(function(d){return d.id===S.id;})[0];
+    var same = DATA.filter(function(d){return d.c===x.c;});
+    var i = same.indexOf(x), prev = same[i-1], next = same[i+1];
+    h='<div class="read"><span class="badge">'+x.c.toUpperCase()+'</span> <span class="badge">'+x.a+'</span><h1>'+x.t+'</h1>'+
+      '<div><button data-size="-0.25">A−</button> <button data-size="0.25">A+</button></div>'+
+      '<div style="margin:.6rem 0"><button data-listen="play">🔊 Listen</button> <button data-listen="pause">⏯ Pause</button> <button data-listen="stop">⏹ Stop</button> <select id="rate" aria-label="Reading speed"><option value="0.7">Slow</option><option value="0.85" selected>Normal</option><option value="1">Fast</option></select></div>'+
+      '<div class="bigpic">'+EMOJI[x.id]+'</div><div class="body" style="--size:'+S.size+'rem">'+x.b+'</div>'+
+      '<div class="nav3"><span>'+(prev?'<button data-read="'+prev.id+'">← '+prev.t+'</button>':'')+'</span><button data-go="home">Home</button><span>'+(next?'<button data-read="'+next.id+'">'+next.t+' →</button>':'')+'</span></div></div>';
+  }
+  app.innerHTML = h;
+  window.scrollTo(0,0);
+}
+
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-go],[data-read],[data-age],[data-size],[data-listen]");
+  if(e.target.id==="theme"){
+    var r=document.documentElement, dark = r.getAttribute("data-theme")==="dark" || (!r.getAttribute("data-theme") && matchMedia("(prefers-color-scheme:dark)").matches);
+    r.setAttribute("data-theme", dark?"light":"dark"); return;
+  }
+  if(!t) return;
+  if(t.dataset.go){S.view=t.dataset.go; render();}
+  else if(t.dataset.read){S.view="read"; S.id=+t.dataset.read; render();}
+  else if(t.hasAttribute("data-age")){S.age=t.dataset.age; render(); window.scrollTo(0,0);}
+  else if(t.dataset.listen){speak(t.dataset.listen);}
+  else if(t.dataset.size){S.size=Math.min(3.5,Math.max(1,S.size+parseFloat(t.dataset.size))); document.querySelector(".body").style.setProperty("--size",S.size+"rem");}
+});
+render();
+</script>
+</body>
+</html>
